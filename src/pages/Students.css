@@ -1,0 +1,321 @@
+/* Students Page Layout */
+.students-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 40px;
+  background-color: #f5f7fa;
+  overflow-y: auto;
+  height: 100vh; /* full viewport height */
+  
+  /* hide default scrollbar */
+  scrollbar-width: thin; /* for Firefox */
+  scrollbar-color: rgba(0,0,0,0.2) transparent;
+}
+
+/* Filter buttons */
+.students-filter {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.students-filter .filter-btn {
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: 1px solid #FFB703;
+  background-color: white;
+  color: #1e6091;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 14px;
+}
+
+.students-filter .filter-btn:hover {
+  background-color: #FFF9E6;
+}
+
+.students-filter .filter-btn.active {
+  background-color: #FFB703;
+  color: white;
+  box-shadow: 0 2px 5px rgba(255, 183, 3, 0.3);
+}
+
+/* Search bar */
+.students-search {
+  margin-bottom: 20px;
+}
+
+.students-search input {
+  width: 100%;
+  padding: 12px 15px;
+  background-color: #f5f7fa;
+  border-radius: 8px;
+  border: 1.5px solid #FFB703;
+  font-size: 16px;
+  color: black; /* ensure text is black */
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.students-search input::placeholder {
+  color: #888888;
+  font-style: italic;
+}
+
+.students-search input:focus {
+  border-color: #FFB703;
+  box-shadow: 0 0 5px rgba(255, 183, 3, 0.5);
+}
+
+/* Table */
+.students-table-container {
+  width: 100%;
+  overflow-x: auto; /* horizontal scroll if needed */
+  overflow-y: auto; /* allow vertical scrolling */
+
+  /* Hide scrollbar for Webkit browsers (Chrome, Safari, Edge) */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE 10+ */
+}
+
+.students-table-container::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Edge */
+}
+
+.students-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+}
+
+.students-table th,
+.students-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+  color: black; /* text color */
+}
+
+.students-table th {
+  background-color: #FFB703;
+  color: #1e6091;
+  font-weight: 600;
+}
+
+.students-table tr:hover {
+  background-color: #f0f0f0;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.has-record {
+  background-color: #FF0000; /* red for students with records */
+}
+
+.no-record {
+  background-color: #00B03D; /* green for students without records */
+}
+
+.no-data {
+  text-align: center;
+  padding: 15px;
+  color: #888888;
+}
+
+/* Action buttons */
+.action-btn {
+  padding: 5px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.action-btn.view-btn {
+  background-color: #1e6091;
+  color: white;
+}
+
+.action-btn.view-btn:hover {
+  background-color: #0f3d5c;
+}
+
+/* Category badges */
+.category-badge {
+  color: white;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  display: inline-block;
+}
+
+.category-badge.violence { background-color: #DC143C; }
+.category-badge.sexual { background-color: #8B0000; }
+.category-badge.bullying { background-color: #FF8C00; }
+.category-badge.drugs { background-color: #9C27B0; }
+.category-badge.weapons { background-color: #D32F2F; }
+.category-badge.property { background-color: #F57C00; }
+.category-badge.abuse { background-color: #C62828; }
+.category-badge.criminal { background-color: #212121; }
+.category-badge.other { background-color: #757575; }
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-content {
+  background-color: white;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 600px;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-header {
+  padding: 20px 25px;
+  border-bottom: 2px solid #f0f0f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #1e6091;
+  color: white;
+  border-radius: 12px 12px 0 0;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 32px;
+  color: white;
+  cursor: pointer;
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+.close-btn:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: rotate(90deg);
+}
+
+.modal-body {
+  padding: 25px;
+}
+
+.profile-section {
+  text-align: center;
+  padding: 20px 0;
+  border-bottom: 2px solid #f0f0f0;
+  margin-bottom: 20px;
+}
+
+.detail-row {
+  display: flex;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+  align-items: center;
+}
+
+.detail-row strong {
+  flex: 0 0 180px;
+  color: #1e6091;
+  font-weight: 600;
+}
+
+.detail-row span {
+  flex: 1;
+  color: #333;
+}
+
+.modal-footer {
+  padding: 20px 25px;
+  border-top: 2px solid #f0f0f0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-primary, .btn-secondary {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background-color: #1e6091;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #0f3d5c;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(30, 96, 145, 0.3);
+}
+
+.btn-secondary {
+  background-color: #e0e0e0;
+  color: #333;
+}
+
+.btn-secondary:hover {
+  background-color: #d0d0d0;
+}
